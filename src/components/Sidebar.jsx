@@ -50,9 +50,9 @@ const roleGradients = {
 };
 
 const roleBadges = {
-  student: 'bg-cyan-500/20 text-cyan-300 ring-1 ring-cyan-500/30',
-  faculty: 'bg-violet-500/20 text-violet-300 ring-1 ring-violet-500/30',
-  admin: 'bg-rose-500/20 text-rose-300 ring-1 ring-rose-500/30',
+  student: 'bg-cyan-50 text-cyan-600 ring-1 ring-cyan-200',
+  faculty: 'bg-violet-50 text-violet-600 ring-1 ring-violet-200',
+  admin: 'bg-rose-50 text-rose-600 ring-1 ring-rose-200',
 };
 
 export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
@@ -82,37 +82,37 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
       )}
 
       {/* Sidebar */}
-      <div className={`fixed inset-y-0 left-0 z-30 w-64 sidebar-dark flex flex-col transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-auto border-r border-white/[0.06] ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+      <div className={`fixed inset-y-0 left-0 z-30 w-64 bg-white flex flex-col transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-auto border-r border-slate-200 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
 
         {/* Logo */}
-        <div className="flex items-center justify-between h-16 px-5 border-b border-white/[0.06] flex-shrink-0">
+        <div className="flex items-center justify-between h-16 px-5 border-b border-slate-200 flex-shrink-0">
           <Link to={`/${user.role}/dashboard`} className="flex items-center gap-2.5 group" onClick={() => setSidebarOpen(false)}>
             <div className={`relative w-9 h-9 rounded-xl flex items-center justify-center bg-gradient-to-br ${gradient} shadow-lg`}>
               <GraduationCap className="h-5 w-5 text-white" />
               <div className={`absolute inset-0 rounded-xl bg-gradient-to-br ${gradient} opacity-0 group-hover:opacity-100 blur-md transition-opacity`} />
             </div>
-            <span className="text-lg font-black text-white tracking-tight">Campus<span className="gradient-text">OS</span></span>
+            <span className="text-lg font-black text-slate-800 tracking-tight">Campus<span className="gradient-text">OS</span></span>
           </Link>
-          <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-white/40 hover:text-white/70 transition-colors p-1">
+          <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-slate-400 hover:text-slate-600 transition-colors p-1">
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* User Profile Mini */}
-        <div className="px-4 py-4 border-b border-white/[0.06] flex-shrink-0">
-          <Link to={`/${user.role}/profile`} onClick={() => setSidebarOpen(false)} className="flex items-center gap-3 p-2 rounded-xl hover:bg-white/5 transition-all group">
+        <div className="px-4 py-4 border-b border-slate-200 flex-shrink-0">
+          <Link to={`/${user.role}/profile`} onClick={() => setSidebarOpen(false)} className="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition-all group">
             <img src={user.avatar} alt={user.name} className="w-9 h-9 rounded-xl object-cover ring-2 ring-indigo-500/40" />
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-white truncate">{user.name}</p>
+              <p className="text-sm font-semibold text-slate-800 truncate">{user.name}</p>
               <span className={`text-xs font-medium px-2 py-0.5 rounded-full capitalize ${badge}`}>{user.role}</span>
             </div>
-            <ChevronRight className="h-4 w-4 text-white/20 group-hover:text-white/40 transition-colors" />
+            <ChevronRight className="h-4 w-4 text-slate-300 group-hover:text-slate-500 transition-colors" />
           </Link>
         </div>
 
         {/* Nav */}
         <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
-          <p className="text-[10px] font-bold text-white/25 uppercase tracking-widest px-3 pb-2 pt-1">Navigation</p>
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-3 pb-2 pt-1">Navigation</p>
           {items.map((item) => {
             const isActive = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
             return (
@@ -122,26 +122,26 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group relative overflow-hidden ${
                   isActive
-                    ? 'bg-white/10 text-white shadow-sm'
-                    : 'text-white/50 hover:bg-white/5 hover:text-white/80'
+                    ? 'bg-indigo-50 text-indigo-700 shadow-sm'
+                    : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700'
                 }`}
               >
                 {isActive && (
                   <div className={`absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-r bg-gradient-to-b ${gradient}`} />
                 )}
-                <item.icon className={`h-4.5 w-4.5 flex-shrink-0 transition-colors ${isActive ? item.color : 'text-white/30 group-hover:text-white/50'}`} />
+                <item.icon className={`h-4.5 w-4.5 flex-shrink-0 transition-colors ${isActive ? 'text-indigo-500' : 'text-slate-400 group-hover:text-slate-600'}`} />
                 <span>{item.name}</span>
-                {isActive && <ChevronRight className="ml-auto h-3.5 w-3.5 text-white/30" />}
+                {isActive && <ChevronRight className="ml-auto h-3.5 w-3.5 text-indigo-400" />}
               </Link>
             );
           })}
         </nav>
 
         {/* Logout */}
-        <div className="p-3 border-t border-white/[0.06] flex-shrink-0">
+        <div className="p-3 border-t border-slate-200 flex-shrink-0">
           <button
             onClick={handleLogout}
-            className="flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-sm font-medium text-white/40 hover:bg-rose-500/10 hover:text-rose-400 transition-all group"
+            className="flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:bg-rose-50 hover:text-rose-500 transition-all group"
           >
             <LogOut className="h-4.5 w-4.5 flex-shrink-0 group-hover:rotate-[-10deg] transition-transform" />
             Sign Out

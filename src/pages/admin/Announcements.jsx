@@ -10,7 +10,7 @@ export default function AdminAnnouncements() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center">
+        <h1 className="text-2xl font-bold text-slate-900 flex items-center">
           <Bell className="h-6 w-6 mr-2 text-brand-500" />
           Announcement Management
         </h1>
@@ -22,30 +22,30 @@ export default function AdminAnnouncements() {
 
       <div className="space-y-4">
         {announcements.map((announcement) => (
-          <div key={announcement.id} className="bg-white dark:bg-slate-800 shadow-sm rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+          <div key={announcement.id} className="bg-white shadow-sm rounded-xl border border-slate-200 p-6">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between">
               <div className="flex-1">
                 <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{announcement.title}</h2>
+                  <h2 className="text-lg font-semibold text-slate-900">{announcement.title}</h2>
                   <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                     announcement.audience === 'All'
-                      ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400'
+                      ? 'bg-purple-100 text-purple-800'
                       : announcement.audience === 'Students'
-                        ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400'
-                        : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400'
+                        ? 'bg-blue-100 text-blue-800'
+                        : 'bg-emerald-100 text-emerald-800'
                   }`}>
                     {announcement.audience === 'All' ? <Globe className="h-3 w-3 mr-1" /> : <Users className="h-3 w-3 mr-1" />}
                     {announcement.audience}
                   </span>
                 </div>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mb-2">{announcement.date}</p>
-                <p className="text-slate-600 dark:text-slate-300">{announcement.content}</p>
+                <p className="text-sm text-slate-500 mb-2">{announcement.date}</p>
+                <p className="text-slate-600">{announcement.content}</p>
               </div>
               <div className="flex items-center space-x-2 mt-4 sm:mt-0 sm:ml-6 flex-shrink-0">
-                <button className="p-2 text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors rounded-md hover:bg-slate-100 dark:hover:bg-slate-700">
+                <button className="p-2 text-slate-400 hover:text-brand-600:text-brand-400 transition-colors rounded-md hover:bg-slate-100:bg-slate-700">
                   <Edit2 className="h-4 w-4" />
                 </button>
-                <button className="p-2 text-slate-400 hover:text-red-600 dark:hover:text-red-400 transition-colors rounded-md hover:bg-slate-100 dark:hover:bg-slate-700">
+                <button className="p-2 text-slate-400 hover:text-red-600:text-red-400 transition-colors rounded-md hover:bg-slate-100:bg-slate-700">
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>

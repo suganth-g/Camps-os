@@ -3,18 +3,8 @@ import { createContext, useContext, useState, useEffect } from 'react';
 const AuthContext = createContext();
 
 // ─── Storage helpers ──────────────────────────────────────────────────────────
-const USERS_KEY = 'campusos_users';
 const SESSION_KEY = 'campusos_session';
-
-function loadUsers() {
-  try {
-    return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-  } catch { return []; }
-}
-
-function saveUsers(users) {
-  localStorage.setItem(USERS_KEY, JSON.stringify(users));
-}
+const API_URL = '/api/auth';
 
 function loadSession() {
   try {
@@ -22,7 +12,6 @@ function loadSession() {
   } catch { return null; }
 }
 
-// ─── Password validator ───────────────────────────────────────────────────────
 export function validatePassword(pwd) {
   const errors = [];
   if (!/[A-Z]/.test(pwd)) errors.push('At least 1 uppercase letter');
@@ -30,133 +19,119 @@ export function validatePassword(pwd) {
   if (!/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?`~]/.test(pwd))
     errors.push('At least 1 special character');
   if (pwd.length < 6) errors.push('Minimum 6 characters');
-  return errors; // empty = valid
+  return errors;
 }
 
-// ─── Provider ─────────────────────────────────────────────────────────────────
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => loadSession());
 
+  // Save session when user changes
+  useEffect(() => {
+    if (user) {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+    } else {
+      localStorage.removeItem(SESSION_KEY);
+    }
+  }, [user]);
+
   // ── Register new user ──────────────────────────────────────────────────────
-  const register = ({ name, email, password, role, schoolName }) => {
-    const users = loadUsers();
-    const exists = users.find(
-      u => u.email.toLowerCase() === email.toLowerCase()
-    );
-    if (exists) return { success: false, error: 'Email already registered.' };
-
-    const newUser = {
-      id: Date.now().toString(),
-      name,
-      email: email.toLowerCase(),
-      password,           // plain-text – fine for a demo app
-      role: role || 'student',
-      schoolName: schoolName || '',
-      status: 'pending',  // 'pending' | 'approved'
-      paymentPaid: false,
-      createdAt: new Date().toISOString(),
-      avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=6366f1&color=fff&size=128`,
-    };
-
-    users.push(newUser);
-    saveUsers(users);
-    return { success: true, user: newUser };
+  const register = async (userData) => {
+    try {
+      const res = await fetch(`${API_URL}/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(userData),
+      });
+      const data = await res.json();
+      return data;
+    } catch (err) {
+      return { success: false, error: 'Network error. Backend might be down.' };
+    }
   };
 
   // ── Login ──────────────────────────────────────────────────────────────────
-  const login = (emailOrData, password, expectedRole) => {
-    // Direct login with object (admin override, etc.)
-    if (typeof emailOrData === 'object') {
-      const u = emailOrData;
-      setUser(u);
-      localStorage.setItem(SESSION_KEY, JSON.stringify(u));
-      return { success: true, user: u };
+  const login = async (email, password, role) => {
+    try {
+      const res = await fetch(`${API_URL}/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, role }),
+      });
+      const data = await res.json();
+      
+      if (data.success) {
+        setUser(data.user);
+      }
+      return data;
+    } catch (err) {
+      return { success: false, error: 'Network error. Backend might be down.' };
     }
-
-    const email = emailOrData.toLowerCase();
-    const users = loadUsers();
-    const found = users.find(
-      u => u.email === email && u.password === password
-    );
-
-    if (!found) return { success: false, error: 'Invalid email or password.' };
-
-    if (expectedRole && found.role !== expectedRole) {
-      return {
-        success: false,
-        error: `Access Denied: This account is registered as a ${found.role}, not a ${expectedRole}.`
-      };
-    }
-
-    const requiredAmount = 19;
-    if (!found.paymentPaid)
-      return {
-        success: false,
-        error: `Payment not completed. Please pay ₹${requiredAmount} to activate your account.`,
-        code: 'PAYMENT_REQUIRED',
-        userId: found.id,
-      };
-    if (found.status !== 'approved')
-      return {
-        success: false,
-        error: 'Your account is pending admin approval. Please wait.',
-        code: 'PENDING_APPROVAL',
-      };
-
-    const sessionUser = { ...found };
-    delete sessionUser.password;
-    setUser(sessionUser);
-    localStorage.setItem(SESSION_KEY, JSON.stringify(sessionUser));
-    return { success: true, user: sessionUser };
-  };
-
-  // ── Mark payment paid ──────────────────────────────────────────────────────
-  const markPaymentPaid = (userId) => {
-    const users = loadUsers();
-    const idx = users.findIndex(u => u.id === userId);
-    if (idx === -1) return false;
-    users[idx].paymentPaid = true;
-    saveUsers(users);
-    return true;
-  };
-
-  // ── Admin: approve user ────────────────────────────────────────────────────
-  const approveUser = (userId) => {
-    const users = loadUsers();
-    const idx = users.findIndex(u => u.id === userId);
-    if (idx === -1) return false;
-    users[idx].status = 'approved';
-    users[idx].paymentPaid = true;
-    saveUsers(users);
-    return true;
   };
 
   // ── Admin: get all users ───────────────────────────────────────────────────
-  const getAllUsers = () => loadUsers();
+  const getAllUsers = async () => {
+    try {
+      const res = await fetch(`${API_URL}/users`);
+      const data = await res.json();
+      return data.success ? data.users : [];
+    } catch (err) {
+      console.error(err);
+      return [];
+    }
+  };
+
+  // ── Admin: approve user ────────────────────────────────────────────────────
+  const approveUser = async (userId) => {
+    try {
+      const res = await fetch(`${API_URL}/approve/${userId}`, { method: 'PUT' });
+      const data = await res.json();
+      return data.success;
+    } catch (err) {
+      return false;
+    }
+  };
 
   // ── Logout ─────────────────────────────────────────────────────────────────
   const logout = () => {
     setUser(null);
-    localStorage.removeItem(SESSION_KEY);
   };
 
   // ── Clear everything (for fresh start) ────────────────────────────────────
-  const clearAllData = () => {
-    localStorage.removeItem(USERS_KEY);
-    localStorage.removeItem(SESSION_KEY);
-    localStorage.removeItem('campusos_school_name');
-    localStorage.removeItem('campusos_school_verified');
-    setUser(null);
+  const clearAllData = async () => {
+    try {
+      await fetch(`${API_URL}/users/clear-all`, { method: 'DELETE' });
+      setUser(null);
+      localStorage.removeItem('campusos_school_name');
+      localStorage.removeItem('campusos_school_verified');
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   // ── Clear only students ───────────────────────────────────────────────────
-  const clearAllStudents = () => {
-    const users = loadUsers();
-    const filtered = users.filter(u => u.role !== 'student');
-    saveUsers(filtered);
-    if (user && user.role === 'student') {
-      logout();
+  const clearAllStudents = async () => {
+    try {
+      await fetch(`${API_URL}/users/clear-students`, { method: 'DELETE' });
+      if (user && user.role === 'student') {
+        logout();
+      }
+    } catch (err) {
+      console.error(err);
     }
+  };
+
+  // (Optional fallback for markPaymentPaid if used elsewhere, but ideally the backend handles this during approval)
+  const markPaymentPaid = async (userId) => {
+    // Left as a placeholder if needed, otherwise approveUser handles it
+    return true;
+  };
+
+  // ── Update user profile ───────────────────────────────────────────────────
+  const updateUser = async (updatedFields) => {
+    const updated = { ...user, ...updatedFields };
+    setUser(updated);
+    localStorage.setItem(SESSION_KEY, JSON.stringify(updated));
+    return { success: true };
   };
 
   return (
@@ -165,6 +140,7 @@ export function AuthProvider({ children }) {
       register,
       login,
       logout,
+      updateUser,
       markPaymentPaid,
       approveUser,
       getAllUsers,

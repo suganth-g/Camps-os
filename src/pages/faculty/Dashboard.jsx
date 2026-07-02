@@ -22,9 +22,9 @@ const quickActions = [
 ];
 
 const statusStyles = {
-  completed: { label: 'Done', className: 'bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' },
-  next: { label: 'Next Up', className: 'bg-indigo-100 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 ring-1 ring-indigo-500/20' },
-  upcoming: { label: 'Upcoming', className: 'bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-white/50' },
+  completed: { label: 'Done', className: 'bg-emerald-100 text-emerald-600' },
+  next: { label: 'Next Up', className: 'bg-indigo-100 text-indigo-600 ring-1 ring-indigo-500/20' },
+  upcoming: { label: 'Upcoming', className: 'bg-slate-100 text-slate-500' },
 };
 
 export default function FacultyDashboard() {
@@ -61,12 +61,12 @@ export default function FacultyDashboard() {
       {/* Stats */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {stats.map((s) => (
-          <div key={s.name} className="relative overflow-hidden bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-100 dark:border-white/[0.06] shadow-card card-glow transition-all duration-300">
+          <div key={s.name} className="relative overflow-hidden bg-white rounded-2xl p-5 border border-slate-100 shadow-card card-glow transition-all duration-300">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-semibold text-slate-500 dark:text-white/40 uppercase tracking-wider">{s.name}</p>
-                <p className="text-3xl font-black text-slate-800 dark:text-white mt-1">{s.value}</p>
-                <p className="text-xs text-slate-400 dark:text-white/30 mt-1">{s.sub}</p>
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{s.name}</p>
+                <p className="text-3xl font-black text-slate-800 mt-1">{s.value}</p>
+                <p className="text-xs text-slate-400 mt-1">{s.sub}</p>
               </div>
               <div className={`w-11 h-11 rounded-xl ${s.bg} flex items-center justify-center`}>
                 <s.icon className={`h-5 w-5 ${s.iconColor}`} />
@@ -79,9 +79,9 @@ export default function FacultyDashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Today's Classes */}
-        <div className="lg:col-span-2 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-white/[0.06] shadow-card overflow-hidden">
-          <div className="p-5 border-b border-slate-100 dark:border-white/[0.06]">
-            <h2 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
+        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden">
+          <div className="p-5 border-b border-slate-100">
+            <h2 className="font-bold text-slate-800 flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center">
                 <Clock className="h-4 w-4 text-indigo-500" />
               </div>
@@ -92,14 +92,14 @@ export default function FacultyDashboard() {
             {classes.map((cls, i) => {
               const st = statusStyles[cls.status];
               return (
-                <div key={i} className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.04] hover:border-indigo-200 dark:hover:border-indigo-500/20 transition-all">
+                <div key={i} className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-indigo-200 transition-all">
                   <div className={`w-1.5 h-12 rounded-full bg-gradient-to-b ${cls.color} flex-shrink-0`} />
                   <div className="min-w-[70px]">
-                    <p className="text-xs font-bold text-slate-500 dark:text-white/40">{cls.time}</p>
+                    <p className="text-xs font-bold text-slate-500">{cls.time}</p>
                   </div>
                   <div className="flex-1">
-                    <p className="text-sm font-bold text-slate-800 dark:text-white">{cls.subject}</p>
-                    <p className="text-xs text-slate-400 dark:text-white/40">{cls.code} • {cls.students} students • {cls.room}</p>
+                    <p className="text-sm font-bold text-slate-800">{cls.subject}</p>
+                    <p className="text-xs text-slate-400">{cls.code} • {cls.students} students • {cls.room}</p>
                   </div>
                   <span className={`text-xs font-bold px-2.5 py-1 rounded-lg ${st.className}`}>{st.label}</span>
                   {cls.status === 'next' && (
@@ -114,9 +114,9 @@ export default function FacultyDashboard() {
         </div>
 
         {/* Quick Actions */}
-        <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-white/[0.06] shadow-card overflow-hidden">
-          <div className="p-5 border-b border-slate-100 dark:border-white/[0.06]">
-            <h2 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
+        <div className="bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden">
+          <div className="p-5 border-b border-slate-100">
+            <h2 className="font-bold text-slate-800 flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
                 <Zap className="h-4 w-4 text-amber-500" />
               </div>
@@ -128,22 +128,22 @@ export default function FacultyDashboard() {
               <button
                 key={a.label}
                 onClick={() => navigate(a.path)}
-                className="flex flex-col items-center justify-center p-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.04] hover:border-indigo-300 dark:hover:border-indigo-500/30 hover:bg-indigo-50 dark:hover:bg-indigo-500/5 transition-all group"
+                className="flex flex-col items-center justify-center p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-indigo-300 hover:bg-indigo-50 transition-all group"
               >
                 <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${a.color} flex items-center justify-center mb-2 group-hover:scale-110 transition-transform shadow-sm`}>
                   <a.icon className="h-5 w-5 text-white" />
                 </div>
-                <span className="text-xs font-semibold text-slate-600 dark:text-white/60 text-center leading-tight">{a.label}</span>
+                <span className="text-xs font-semibold text-slate-600 text-center leading-tight">{a.label}</span>
               </button>
             ))}
           </div>
           <div className="px-5 pb-5">
             <div className="p-3 rounded-xl bg-gradient-to-r from-violet-500/10 to-indigo-500/10 border border-violet-500/10">
-              <div className="flex items-center gap-2 text-violet-600 dark:text-violet-400">
+              <div className="flex items-center gap-2 text-violet-600">
                 <TrendingUp className="h-4 w-4" />
                 <span className="text-xs font-bold">This Week</span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-white/40 mt-1">3 assignments submitted, 12 pending review.</p>
+              <p className="text-xs text-slate-500 mt-1">3 assignments submitted, 12 pending review.</p>
             </div>
           </div>
         </div>

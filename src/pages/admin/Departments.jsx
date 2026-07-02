@@ -13,7 +13,7 @@ export default function Departments() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center">
+        <h1 className="text-2xl font-bold text-slate-900 flex items-center">
           <Layers className="h-6 w-6 mr-2 text-brand-500" />
           Manage Departments
         </h1>
@@ -25,42 +25,42 @@ export default function Departments() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {departments.map((dept) => (
-          <div key={dept.id} className="bg-white dark:bg-slate-800 shadow-sm rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden hover:shadow-md transition-shadow">
+          <div key={dept.id} className="bg-white shadow-sm rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
             <div className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <span className="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-brand-100 text-brand-800 dark:bg-brand-900/30 dark:text-brand-300 tracking-wider">
+                  <span className="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-brand-100 text-brand-800 tracking-wider">
                     {dept.code}
                   </span>
                 </div>
-                <button className="text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">
+                <button className="text-slate-400 hover:text-brand-600:text-brand-400">
                   <MoreVertical className="h-5 w-5" />
                 </button>
               </div>
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-1">{dept.name}</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Head: {dept.head}</p>
+              <h3 className="text-lg font-semibold text-slate-900 mb-1">{dept.name}</h3>
+              <p className="text-sm text-slate-500 mb-4">Head: {dept.head}</p>
               
-              <div className="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200 dark:border-slate-700">
+              <div className="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200">
                 <div className="text-center">
                   <div className="flex items-center justify-center mb-1">
                     <Users className="h-4 w-4 text-indigo-500" />
                   </div>
-                  <p className="text-lg font-semibold text-slate-900 dark:text-white">{dept.faculty}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Faculty</p>
+                  <p className="text-lg font-semibold text-slate-900">{dept.faculty}</p>
+                  <p className="text-xs text-slate-500">Faculty</p>
                 </div>
                 <div className="text-center">
                   <div className="flex items-center justify-center mb-1">
                     <Users className="h-4 w-4 text-emerald-500" />
                   </div>
-                  <p className="text-lg font-semibold text-slate-900 dark:text-white">{dept.students}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Students</p>
+                  <p className="text-lg font-semibold text-slate-900">{dept.students}</p>
+                  <p className="text-xs text-slate-500">Students</p>
                 </div>
                 <div className="text-center">
                   <div className="flex items-center justify-center mb-1">
                     <BookOpen className="h-4 w-4 text-amber-500" />
                   </div>
-                  <p className="text-lg font-semibold text-slate-900 dark:text-white">{dept.courses}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Courses</p>
+                  <p className="text-lg font-semibold text-slate-900">{dept.courses}</p>
+                  <p className="text-xs text-slate-500">Courses</p>
                 </div>
               </div>
             </div>

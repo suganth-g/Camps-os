@@ -38,7 +38,7 @@ export default function Signup() {
 
     setLoading(true);
 
-    const result = register({ name, email, password, role });
+    const result = await register({ name, email, password, role });
     setLoading(false);
 
     if (!result.success) {

@@ -3,13 +3,13 @@ import { createContext, useContext, useState, useEffect } from 'react';
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem('campusos_theme');
-    if (saved !== null) {
-      return saved === 'dark';
-    }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+  const [darkMode, setDarkMode] = useState(false);
+
+  // Force light mode unconditionally on mount/update to override any stale state
+  useEffect(() => {
+    localStorage.removeItem('campusos_theme');
+    setDarkMode(false);
+  }, []);
 
   useEffect(() => {
     if (darkMode) {

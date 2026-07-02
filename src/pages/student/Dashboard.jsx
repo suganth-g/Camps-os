@@ -2,15 +2,15 @@ import { useAuth } from '../../contexts/AuthContext';
 import { Calendar, CheckSquare, BookOpen, Bell, TrendingUp, Clock, Star, Zap } from 'lucide-react';
 
 const stats = [
-  { name: 'Attendance Rate', value: '85%', change: '+3%', icon: CheckSquare, gradient: 'from-emerald-500 to-teal-500', bg: 'bg-emerald-500/10', textColor: 'text-emerald-600 dark:text-emerald-400', iconColor: 'text-emerald-500' },
-  { name: 'Assignments Due', value: '3', change: '2 urgent', icon: BookOpen, gradient: 'from-amber-500 to-orange-500', bg: 'bg-amber-500/10', textColor: 'text-amber-600 dark:text-amber-400', iconColor: 'text-amber-500' },
-  { name: 'Announcements', value: '5', change: '2 unread', icon: Bell, gradient: 'from-rose-500 to-pink-500', bg: 'bg-rose-500/10', textColor: 'text-rose-600 dark:text-rose-400', iconColor: 'text-rose-500' },
+  { name: 'Attendance Rate', value: '85%', change: '+3%', icon: CheckSquare, gradient: 'from-emerald-500 to-teal-500', bg: 'bg-emerald-500/10', textColor: 'text-emerald-600', iconColor: 'text-emerald-500' },
+  { name: 'Assignments Due', value: '3', change: '2 urgent', icon: BookOpen, gradient: 'from-amber-500 to-orange-500', bg: 'bg-amber-500/10', textColor: 'text-amber-600', iconColor: 'text-amber-500' },
+  { name: 'Announcements', value: '5', change: '2 unread', icon: Bell, gradient: 'from-rose-500 to-pink-500', bg: 'bg-rose-500/10', textColor: 'text-rose-600', iconColor: 'text-rose-500' },
 ];
 
 const timetable = [
-  { time: '09:00 AM', subject: 'Data Structures', room: 'Room 302', type: 'Lecture', color: 'bg-indigo-500', light: 'bg-indigo-50 dark:bg-indigo-500/10 border-indigo-200 dark:border-indigo-500/20' },
-  { time: '11:00 AM', subject: 'Database Systems', room: 'Lab 1', type: 'Lab', color: 'bg-cyan-500', light: 'bg-cyan-50 dark:bg-cyan-500/10 border-cyan-200 dark:border-cyan-500/20' },
-  { time: '02:00 PM', subject: 'Software Engineering', room: 'Room 405', type: 'Lecture', color: 'bg-violet-500', light: 'bg-violet-50 dark:bg-violet-500/10 border-violet-200 dark:border-violet-500/20' },
+  { time: '09:00 AM', subject: 'Data Structures', room: 'Room 302', type: 'Lecture', color: 'bg-indigo-500', light: 'bg-indigo-50 border-indigo-200' },
+  { time: '11:00 AM', subject: 'Database Systems', room: 'Lab 1', type: 'Lab', color: 'bg-cyan-500', light: 'bg-cyan-50 border-cyan-200' },
+  { time: '02:00 PM', subject: 'Software Engineering', room: 'Room 405', type: 'Lecture', color: 'bg-violet-500', light: 'bg-violet-50 border-violet-200' },
 ];
 
 const announcements = [
@@ -51,11 +51,11 @@ export default function StudentDashboard() {
       {/* Stats */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {stats.map((item) => (
-          <div key={item.name} className={`relative overflow-hidden bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-100 dark:border-white/[0.06] shadow-card card-glow transition-all duration-300`}>
+          <div key={item.name} className={`relative overflow-hidden bg-white rounded-2xl p-5 border border-slate-100 shadow-card card-glow transition-all duration-300`}>
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-semibold text-slate-500 dark:text-white/40 uppercase tracking-wider">{item.name}</p>
-                <p className="text-3xl font-black text-slate-800 dark:text-white mt-1">{item.value}</p>
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{item.name}</p>
+                <p className="text-3xl font-black text-slate-800 mt-1">{item.value}</p>
                 <p className={`text-xs font-semibold mt-1 ${item.textColor}`}>{item.change}</p>
               </div>
               <div className={`w-11 h-11 rounded-xl ${item.bg} flex items-center justify-center flex-shrink-0`}>
@@ -69,15 +69,15 @@ export default function StudentDashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Timetable */}
-        <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-white/[0.06] shadow-card overflow-hidden">
-          <div className="p-5 border-b border-slate-100 dark:border-white/[0.06] flex items-center justify-between">
-            <h2 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
+        <div className="bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden">
+          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+            <h2 className="font-bold text-slate-800 flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center">
                 <Calendar className="h-4 w-4 text-indigo-500" />
               </div>
               Today's Classes
             </h2>
-            <button className="text-xs font-semibold text-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">View all →</button>
+            <button className="text-xs font-semibold text-indigo-500 hover:text-indigo-600:text-indigo-400 transition-colors">View all →</button>
           </div>
           <div className="p-5 space-y-3">
             {timetable.map((cls, idx) => (
@@ -85,11 +85,11 @@ export default function StudentDashboard() {
                 <div className={`w-1 h-10 rounded-full ${cls.color} flex-shrink-0`} />
                 <div className="flex items-center gap-1.5 min-w-[80px]">
                   <Clock className="h-3.5 w-3.5 text-slate-400" />
-                  <span className="text-xs font-semibold text-slate-500 dark:text-white/40">{cls.time}</span>
+                  <span className="text-xs font-semibold text-slate-500">{cls.time}</span>
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm font-semibold text-slate-800 dark:text-white">{cls.subject}</p>
-                  <p className="text-xs text-slate-400 dark:text-white/40">{cls.room}</p>
+                  <p className="text-sm font-semibold text-slate-800">{cls.subject}</p>
+                  <p className="text-xs text-slate-400">{cls.room}</p>
                 </div>
                 <span className={`text-xs font-semibold px-2.5 py-1 rounded-lg text-white ${cls.color}`}>{cls.type}</span>
               </div>
@@ -98,9 +98,9 @@ export default function StudentDashboard() {
         </div>
 
         {/* Announcements */}
-        <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-white/[0.06] shadow-card overflow-hidden">
-          <div className="p-5 border-b border-slate-100 dark:border-white/[0.06] flex items-center justify-between">
-            <h2 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
+        <div className="bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden">
+          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+            <h2 className="font-bold text-slate-800 flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-rose-500/10 flex items-center justify-center">
                 <Bell className="h-4 w-4 text-rose-500" />
               </div>
@@ -112,15 +112,15 @@ export default function StudentDashboard() {
               <div key={i} className="flex gap-3">
                 <div className="flex flex-col items-center gap-1.5 flex-shrink-0 pt-1">
                   <span className={`w-2.5 h-2.5 rounded-full ${a.dot} flex-shrink-0`} />
-                  {i < announcements.length - 1 && <div className="w-px flex-1 bg-slate-100 dark:bg-white/[0.04]" />}
+                  {i < announcements.length - 1 && <div className="w-px flex-1 bg-slate-100" />}
                 </div>
                 <div className="pb-4">
                   <div className="flex items-center gap-2 mb-1">
-                    <p className="text-sm font-bold text-slate-800 dark:text-white">{a.title}</p>
+                    <p className="text-sm font-bold text-slate-800">{a.title}</p>
                     {a.badge && <span className="text-[10px] font-bold px-1.5 py-0.5 bg-indigo-500 text-white rounded-md">{a.badge}</span>}
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-white/40 leading-relaxed">{a.body}</p>
-                  <p className="text-[10px] text-slate-400 dark:text-white/25 mt-1.5 font-medium">{a.time}</p>
+                  <p className="text-xs text-slate-500 leading-relaxed">{a.body}</p>
+                  <p className="text-[10px] text-slate-400 mt-1.5 font-medium">{a.time}</p>
                 </div>
               </div>
             ))}
@@ -129,8 +129,8 @@ export default function StudentDashboard() {
       </div>
 
       {/* Quick Attendance Progress */}
-      <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-white/[0.06] shadow-card p-5">
-        <h2 className="font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+      <div className="bg-white rounded-2xl border border-slate-100 shadow-card p-5">
+        <h2 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
             <CheckSquare className="h-4 w-4 text-emerald-500" />
           </div>
@@ -143,8 +143,8 @@ export default function StudentDashboard() {
             { subject: 'Software Engineering', pct: 78, color: 'from-amber-500 to-orange-500' },
           ].map((s) => (
             <div key={s.subject} className="flex items-center gap-4">
-              <span className="text-sm font-medium text-slate-700 dark:text-white/70 w-44 truncate">{s.subject}</span>
-              <div className="flex-1 bg-slate-100 dark:bg-white/[0.05] rounded-full h-2">
+              <span className="text-sm font-medium text-slate-700 w-44 truncate">{s.subject}</span>
+              <div className="flex-1 bg-slate-100 rounded-full h-2">
                 <div className={`h-2 rounded-full bg-gradient-to-r ${s.color} transition-all duration-1000`} style={{ width: `${s.pct}%` }} />
               </div>
               <span className={`text-sm font-bold w-10 text-right ${s.pct >= 85 ? 'text-emerald-500' : s.pct >= 75 ? 'text-amber-500' : 'text-rose-500'}`}>{s.pct}%</span>

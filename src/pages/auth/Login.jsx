@@ -34,7 +34,7 @@ export default function Login() {
     setLoading(true);
     await new Promise(r => setTimeout(r, 700));
 
-    const result = login(email, password, role);
+    const result = await login(email, password, role);
     setLoading(false);
 
     if (result.success) {
@@ -45,12 +45,12 @@ export default function Login() {
     // Auto-clear password on every failed attempt
     setPassword('');
 
-    if (result.code === 'PENDING_APPROVAL') {
+    if (result.pendingApproval) {
       setLoginState('pending_approval');
       return;
     }
 
-    if (result.code === 'PAYMENT_REQUIRED') {
+    if (result.paymentRequired) {
       setLoginState('payment_required');
       return;
     }

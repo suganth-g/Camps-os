@@ -27,7 +27,7 @@ export default function Timetable() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center">
+        <h1 className="text-2xl font-bold text-slate-900 flex items-center">
           <CalendarIcon className="h-6 w-6 mr-2 text-brand-500" />
           Weekly Timetable
         </h1>
@@ -38,15 +38,15 @@ export default function Timetable() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {schedule.map((daySchedule, idx) => (
-          <div key={idx} className="bg-white dark:bg-slate-800 shadow-sm rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
-            <div className="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{daySchedule.day}</h2>
+          <div key={idx} className="bg-white shadow-sm rounded-xl border border-slate-200 overflow-hidden">
+            <div className="px-6 py-4 bg-slate-50 border-b border-slate-200">
+              <h2 className="text-lg font-semibold text-slate-900">{daySchedule.day}</h2>
             </div>
-            <ul className="divide-y divide-slate-200 dark:divide-slate-700">
+            <ul className="divide-y divide-slate-200">
               {daySchedule.classes.map((cls, cIdx) => (
-                <li key={cIdx} className="p-6 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
-                  <h3 className="text-md font-medium text-slate-900 dark:text-white mb-2">{cls.subject}</h3>
-                  <div className="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+                <li key={cIdx} className="p-6 hover:bg-slate-50:bg-slate-700/50 transition-colors">
+                  <h3 className="text-md font-medium text-slate-900 mb-2">{cls.subject}</h3>
+                  <div className="space-y-2 text-sm text-slate-500">
                     <div className="flex items-center">
                       <Clock className="h-4 w-4 mr-2" />
                       {cls.time}
@@ -55,7 +55,7 @@ export default function Timetable() {
                       <MapPin className="h-4 w-4 mr-2" />
                       {cls.room}
                     </div>
-                    <div className="flex items-center text-xs mt-3 text-slate-400 dark:text-slate-500">
+                    <div className="flex items-center text-xs mt-3 text-slate-400">
                       By {cls.professor}
                     </div>
                   </div>

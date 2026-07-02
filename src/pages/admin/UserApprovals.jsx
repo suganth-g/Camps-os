@@ -7,12 +7,12 @@ export default function UserApprovals() {
   const [users, setUsers] = useState([]);
   const [filter, setFilter] = useState('all'); // all | pending | approved
 
-  const refresh = () => setUsers(getAllUsers());
+  const refresh = async () => setUsers(await getAllUsers());
 
   useEffect(() => { refresh(); }, []);
 
-  const handleApprove = (id) => {
-    approveUser(id);
+  const handleApprove = async (id) => {
+    await approveUser(id);
     refresh();
   };
 

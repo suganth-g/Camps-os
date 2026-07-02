@@ -37,44 +37,44 @@ export default function StudentAttendance() {
           { label: 'Classes Missed', value: subjects.reduce((a, s) => a + s.absent, 0), icon: AlertTriangle, color: 'bg-rose-500/10 text-rose-500' },
           { label: 'Total Classes', value: subjects.reduce((a, s) => a + s.total, 0), icon: TrendingUp, color: 'bg-indigo-500/10 text-indigo-500' },
         ].map((c) => (
-          <div key={c.label} className="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-100 dark:border-white/[0.06] shadow-card text-center">
+          <div key={c.label} className="bg-white rounded-2xl p-5 border border-slate-100 shadow-card text-center">
             <div className={`w-10 h-10 rounded-xl ${c.color} flex items-center justify-center mx-auto mb-2`}>
               <c.icon className="h-5 w-5" />
             </div>
-            <p className="text-2xl font-black text-slate-800 dark:text-white">{c.value}</p>
-            <p className="text-xs text-slate-500 dark:text-white/40 font-medium mt-0.5">{c.label}</p>
+            <p className="text-2xl font-black text-slate-800">{c.value}</p>
+            <p className="text-xs text-slate-500 font-medium mt-0.5">{c.label}</p>
           </div>
         ))}
       </div>
 
       {/* Subject-wise */}
-      <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-white/[0.06] shadow-card overflow-hidden">
-        <div className="p-5 border-b border-slate-100 dark:border-white/[0.06] flex items-center gap-2">
+      <div className="bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden">
+        <div className="p-5 border-b border-slate-100 flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
             <Award className="h-4 w-4 text-emerald-500" />
           </div>
-          <h2 className="font-bold text-slate-800 dark:text-white">Subject-wise Attendance</h2>
+          <h2 className="font-bold text-slate-800">Subject-wise Attendance</h2>
         </div>
         <div className="p-5 space-y-5">
           {subjects.map((s) => {
             const pct = Math.round((s.present / s.total) * 100);
             const statusColor = pct >= 85 ? 'text-emerald-500' : pct >= 75 ? 'text-amber-500' : 'text-rose-500';
-            const statusBg = pct >= 85 ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : pct >= 75 ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400';
+            const statusBg = pct >= 85 ? 'bg-emerald-500/10 text-emerald-600' : pct >= 75 ? 'bg-amber-500/10 text-amber-600' : 'bg-rose-500/10 text-rose-600';
             const statusLabel = pct >= 85 ? 'Excellent' : pct >= 75 ? 'Good' : 'Low';
 
             return (
-              <div key={s.code} className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-100 dark:border-white/[0.04]">
+              <div key={s.code} className="p-4 rounded-xl bg-slate-50 border border-slate-100">
                 <div className="flex items-center justify-between mb-3">
                   <div>
-                    <p className="font-bold text-slate-800 dark:text-white text-sm">{s.name}</p>
-                    <p className="text-xs text-slate-400 dark:text-white/40">{s.code} • {s.present}/{s.total} classes attended</p>
+                    <p className="font-bold text-slate-800 text-sm">{s.name}</p>
+                    <p className="text-xs text-slate-400">{s.code} • {s.present}/{s.total} classes attended</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className={`text-xs font-bold px-2.5 py-1 rounded-lg ${statusBg}`}>{statusLabel}</span>
                     <span className={`text-xl font-black ${statusColor}`}>{pct}%</span>
                   </div>
                 </div>
-                <div className="h-2.5 bg-slate-200 dark:bg-white/[0.06] rounded-full overflow-hidden">
+                <div className="h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div className={`h-2.5 rounded-full bg-gradient-to-r ${s.gradient} transition-all duration-700`} style={{ width: `${pct}%` }} />
                 </div>
               </div>

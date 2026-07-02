@@ -7,7 +7,7 @@ export default function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="h-screen flex overflow-hidden bg-slate-50 dark:bg-[#0b0f1a] transition-colors duration-300">
+    <div className="h-screen flex overflow-hidden bg-white transition-colors duration-300">
       <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
       
       <div className="flex-1 flex flex-col overflow-hidden min-w-0">

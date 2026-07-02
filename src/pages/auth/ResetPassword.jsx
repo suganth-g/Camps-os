@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Lock, ArrowLeft, CheckCircle, Save, Eye, EyeOff, Mail } from 'lucide-react';
-import { useAuth, validatePassword } from '../../contexts/AuthContext';
+import { validatePassword } from '../../contexts/AuthContext';
 
 export default function ResetPassword() {
   const [searchParams] = useSearchParams();
@@ -34,21 +34,23 @@ export default function ResetPassword() {
     }
 
     setLoading(true);
-    await new Promise(r => setTimeout(r, 1000));
-    setLoading(false);
-
-    // Update password in localStorage
-    const users = JSON.parse(localStorage.getItem('campusos_users') || '[]');
-    const idx = users.findIndex(u => u.email.toLowerCase() === email.toLowerCase());
-    
-    if (idx === -1) {
-      setError('No registered account found with this email.');
-      return;
+    try {
+      const res = await fetch('/api/auth/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      setLoading(false);
+      if (!data.success) {
+        setError(data.error || 'Failed to reset password.');
+        return;
+      }
+      setSuccess(true);
+    } catch (err) {
+      setLoading(false);
+      setError('Network error. Please try again.');
     }
-
-    users[idx].password = password;
-    localStorage.setItem('campusos_users', JSON.stringify(users));
-    setSuccess(true);
   };
 
   if (success) {

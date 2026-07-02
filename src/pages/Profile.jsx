@@ -3,7 +3,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { User, Mail, Phone, MapPin, Calendar, Shield, Save, Key, Camera, Check } from 'lucide-react';
 
 export default function Profile() {
-  const { user, login } = useAuth();
+  const { user, updateUser } = useAuth();
   const [activeTab, setActiveTab] = useState('personal'); // personal, security
   
   // Form states
@@ -21,14 +21,9 @@ export default function Profile() {
   const [showSavedToast, setShowSavedToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
 
-  const handleSavePersonal = (e) => {
+  const handleSavePersonal = async (e) => {
     e.preventDefault();
-    // Save to context/localStorage
-    login({
-      ...user,
-      name,
-      email
-    });
+    await updateUser({ name, email });
     setToastMessage('Personal details updated successfully!');
     setShowSavedToast(true);
     setTimeout(() => setShowSavedToast(false), 3000);
@@ -59,16 +54,16 @@ export default function Profile() {
       )}
 
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Profile Settings</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Profile Settings</h1>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         {/* Header/Cover & Profile Details */}
         <div className="h-32 bg-gradient-to-r from-brand-600 to-indigo-600 relative"></div>
-        <div className="px-6 pb-6 relative flex flex-col md:flex-row items-start md:items-end -mt-16 md:space-x-6 border-b border-slate-200 dark:border-slate-700">
+        <div className="px-6 pb-6 relative flex flex-col md:flex-row items-start md:items-end -mt-16 md:space-x-6 border-b border-slate-200">
           <div className="relative group">
             <img
-              className="h-28 w-28 rounded-full border-4 border-white dark:border-slate-800 bg-slate-100 shadow-md object-cover"
+              className="h-28 w-28 rounded-full border-4 border-white bg-slate-100 shadow-md object-cover"
               src={user?.avatar}
               alt={user?.name}
             />
@@ -78,8 +73,8 @@ export default function Profile() {
           </div>
           
           <div className="mt-4 md:mt-0 flex-1">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">{user?.name}</h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400 capitalize flex items-center mt-1">
+            <h2 className="text-xl font-bold text-slate-900">{user?.name}</h2>
+            <p className="text-sm text-slate-500 capitalize flex items-center mt-1">
               <Shield className="h-4 w-4 mr-1 text-brand-500" />
               {user?.role} Portal
             </p>
@@ -87,13 +82,13 @@ export default function Profile() {
         </div>
 
         {/* Profile Tabs */}
-        <div className="flex border-b border-slate-200 dark:border-slate-700 px-6">
+        <div className="flex border-b border-slate-200 px-6">
           <button
             onClick={() => setActiveTab('personal')}
             className={`py-4 px-4 font-medium text-sm border-b-2 transition-colors -mb-px ${
               activeTab === 'personal'
-                ? 'border-brand-600 text-brand-600 dark:text-brand-400'
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'
+                ? 'border-brand-600 text-brand-600'
+                : 'border-transparent text-slate-500 hover:text-slate-700'
             }`}
           >
             Personal Information
@@ -102,8 +97,8 @@ export default function Profile() {
             onClick={() => setActiveTab('security')}
             className={`py-4 px-4 font-medium text-sm border-b-2 transition-colors -mb-px ${
               activeTab === 'security'
-                ? 'border-brand-600 text-brand-600 dark:text-brand-400'
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'
+                ? 'border-brand-600 text-brand-600'
+                : 'border-transparent text-slate-500 hover:text-slate-700'
             }`}
           >
             Security & Password
@@ -116,7 +111,7 @@ export default function Profile() {
             <form onSubmit={handleSavePersonal} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Full Name</label>
+                  <label className="block text-sm font-medium text-slate-700">Full Name</label>
                   <div className="mt-1 relative rounded-md shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <User className="h-5 w-5 text-slate-400" />
@@ -125,14 +120,14 @@ export default function Profile() {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-md py-2 px-3 outline-none"
+                      className="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-slate-300 rounded-md py-2 px-3 outline-none"
                       required
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Email Address</label>
+                  <label className="block text-sm font-medium text-slate-700">Email Address</label>
                   <div className="mt-1 relative rounded-md shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <Mail className="h-5 w-5 text-slate-400" />
@@ -141,14 +136,14 @@ export default function Profile() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-md py-2 px-3 outline-none"
+                      className="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-slate-300 rounded-md py-2 px-3 outline-none"
                       required
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Phone Number</label>
+                  <label className="block text-sm font-medium text-slate-700">Phone Number</label>
                   <div className="mt-1 relative rounded-md shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <Phone className="h-5 w-5 text-slate-400" />
@@ -157,13 +152,13 @@ export default function Profile() {
                       type="text"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-md py-2 px-3 outline-none"
+                      className="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-slate-300 rounded-md py-2 px-3 outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Location</label>
+                  <label className="block text-sm font-medium text-slate-700">Location</label>
                   <div className="mt-1 relative rounded-md shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <MapPin className="h-5 w-5 text-slate-400" />
@@ -172,7 +167,7 @@ export default function Profile() {
                       type="text"
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
-                      className="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-md py-2 px-3 outline-none"
+                      className="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-slate-300 rounded-md py-2 px-3 outline-none"
                     />
                   </div>
                 </div>
@@ -192,7 +187,7 @@ export default function Profile() {
             <form onSubmit={handleUpdatePassword} className="space-y-6">
               <div className="grid grid-cols-1 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Current Password</label>
+                  <label className="block text-sm font-medium text-slate-700">Current Password</label>
                   <div className="mt-1 relative rounded-md shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <Key className="h-5 w-5 text-slate-400" />
@@ -201,14 +196,14 @@ export default function Profile() {
                       type="password"
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
-                      className="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-md py-2 px-3 outline-none"
+                      className="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-slate-300 rounded-md py-2 px-3 outline-none"
                       required
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">New Password</label>
+                  <label className="block text-sm font-medium text-slate-700">New Password</label>
                   <div className="mt-1 relative rounded-md shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <Key className="h-5 w-5 text-slate-400" />
@@ -217,14 +212,14 @@ export default function Profile() {
                       type="password"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      className="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-md py-2 px-3 outline-none"
+                      className="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-slate-300 rounded-md py-2 px-3 outline-none"
                       required
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Confirm New Password</label>
+                  <label className="block text-sm font-medium text-slate-700">Confirm New Password</label>
                   <div className="mt-1 relative rounded-md shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <Key className="h-5 w-5 text-slate-400" />
@@ -233,7 +228,7 @@ export default function Profile() {
                       type="password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      className="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-md py-2 px-3 outline-none"
+                      className="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-slate-300 rounded-md py-2 px-3 outline-none"
                       required
                     />
                   </div>

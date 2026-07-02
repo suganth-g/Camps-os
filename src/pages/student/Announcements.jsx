@@ -11,7 +11,7 @@ export default function Announcements() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center">
+        <h1 className="text-2xl font-bold text-slate-900 flex items-center">
           <Bell className="h-6 w-6 mr-2 text-brand-500" />
           Announcements
         </h1>
@@ -19,16 +19,16 @@ export default function Announcements() {
 
       <div className="space-y-4">
         {announcements.map((announcement) => (
-          <div key={announcement.id} className="bg-white dark:bg-slate-800 shadow-sm rounded-xl border border-slate-200 dark:border-slate-700 p-6 flex flex-col sm:flex-row sm:items-start">
+          <div key={announcement.id} className="bg-white shadow-sm rounded-xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-start">
             <div className={`flex-shrink-0 mt-1 mr-4 ${announcement.type === 'warning' ? 'text-amber-500' : 'text-brand-500'}`}>
               {announcement.type === 'warning' ? <AlertTriangle className="h-6 w-6" /> : <Info className="h-6 w-6" />}
             </div>
             <div className="flex-1 mt-3 sm:mt-0">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between">
-                <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{announcement.title}</h2>
-                <span className="text-sm text-slate-500 dark:text-slate-400 mt-1 sm:mt-0">{announcement.date}</span>
+                <h2 className="text-lg font-semibold text-slate-900">{announcement.title}</h2>
+                <span className="text-sm text-slate-500 mt-1 sm:mt-0">{announcement.date}</span>
               </div>
-              <p className="mt-2 text-slate-600 dark:text-slate-300">
+              <p className="mt-2 text-slate-600">
                 {announcement.content}
               </p>
             </div>

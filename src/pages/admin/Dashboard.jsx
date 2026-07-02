@@ -49,11 +49,11 @@ export default function AdminDashboard() {
       {/* Stats Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.name} className="relative overflow-hidden bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-100 dark:border-white/[0.06] shadow-card card-glow transition-all duration-300 group">
+          <div key={s.name} className="relative overflow-hidden bg-white rounded-2xl p-5 border border-slate-100 shadow-card card-glow transition-all duration-300 group">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-semibold text-slate-500 dark:text-white/40 uppercase tracking-wider">{s.name}</p>
-                <p className="text-3xl font-black text-slate-800 dark:text-white mt-1">{s.value}</p>
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{s.name}</p>
+                <p className="text-3xl font-black text-slate-800 mt-1">{s.value}</p>
                 <div className="flex items-center gap-1 mt-1.5">
                   <ArrowUpRight className="h-3 w-3 text-emerald-500" />
                   <span className="text-xs font-semibold text-emerald-500">{s.change}</span>
@@ -70,9 +70,9 @@ export default function AdminDashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Department Capacity */}
-        <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-white/[0.06] shadow-card overflow-hidden">
-          <div className="p-5 border-b border-slate-100 dark:border-white/[0.06] flex items-center justify-between">
-            <h2 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
+        <div className="bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden">
+          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+            <h2 className="font-bold text-slate-800 flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-violet-500/10 flex items-center justify-center">
                 <Layers className="h-4 w-4 text-violet-500" />
               </div>
@@ -85,15 +85,15 @@ export default function AdminDashboard() {
               return (
                 <div key={d.name}>
                   <div className="flex justify-between items-center mb-1.5">
-                    <span className="text-sm font-semibold text-slate-700 dark:text-white/80">{d.name}</span>
-                    <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-white/40">
+                    <span className="text-sm font-semibold text-slate-700">{d.name}</span>
+                    <div className="flex items-center gap-2 text-xs text-slate-400">
                       <span>{d.students} students</span>
                       <span>•</span>
                       <span>{d.faculty} faculty</span>
-                      <span className="font-bold text-slate-600 dark:text-white/60">{d.pct}%</span>
+                      <span className="font-bold text-slate-600">{d.pct}%</span>
                     </div>
                   </div>
-                  <div className="h-2 bg-slate-100 dark:bg-white/[0.05] rounded-full overflow-hidden">
+                  <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
                     <div className={`h-2 rounded-full bg-gradient-to-r ${colors[i]} transition-all duration-700`} style={{ width: `${d.pct}%` }} />
                   </div>
                 </div>
@@ -103,9 +103,9 @@ export default function AdminDashboard() {
         </div>
 
         {/* Recent Activity */}
-        <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-white/[0.06] shadow-card overflow-hidden">
-          <div className="p-5 border-b border-slate-100 dark:border-white/[0.06] flex items-center justify-between">
-            <h2 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
+        <div className="bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden">
+          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+            <h2 className="font-bold text-slate-800 flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
                 <Activity className="h-4 w-4 text-emerald-500" />
               </div>
@@ -115,15 +115,15 @@ export default function AdminDashboard() {
           </div>
           <div className="p-5 space-y-3">
             {recentActivity.map((a, i) => (
-              <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] hover:bg-slate-100 dark:hover:bg-white/[0.04] transition-colors">
+              <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 hover:bg-slate-100:bg-white/[0.04] transition-colors">
                 <div className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 ${a.color}`}>
                   <a.icon className="h-4 w-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-bold text-slate-400 dark:text-white/40 uppercase tracking-wider">{a.action}</p>
-                  <p className="text-sm font-semibold text-slate-700 dark:text-white/80 truncate">{a.subject}</p>
+                  <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">{a.action}</p>
+                  <p className="text-sm font-semibold text-slate-700 truncate">{a.subject}</p>
                 </div>
-                <span className="text-xs text-slate-400 dark:text-white/30 flex-shrink-0">{a.time}</span>
+                <span className="text-xs text-slate-400 flex-shrink-0">{a.time}</span>
               </div>
             ))}
           </div>
@@ -138,9 +138,9 @@ export default function AdminDashboard() {
           { label: 'Avg. Attendance', value: '87%', color: 'text-amber-500' },
           { label: 'Satisfaction', value: '4.6/5', color: 'text-violet-500' },
         ].map((m) => (
-          <div key={m.label} className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-white/[0.06] p-4 text-center shadow-card">
+          <div key={m.label} className="bg-white rounded-2xl border border-slate-100 p-4 text-center shadow-card">
             <p className={`text-2xl font-black ${m.color}`}>{m.value}</p>
-            <p className="text-xs font-medium text-slate-500 dark:text-white/40 mt-1">{m.label}</p>
+            <p className="text-xs font-medium text-slate-500 mt-1">{m.label}</p>
           </div>
         ))}
       </div>
