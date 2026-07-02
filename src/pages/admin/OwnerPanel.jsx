@@ -3,7 +3,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import {
   Shield, CheckCircle, Clock, XCircle, RefreshCw,
   CreditCard, Lock, Eye, EyeOff, LogOut, UserCheck,
-  GraduationCap, Trash2, AlertTriangle
+  Zap, Trash2, AlertTriangle
 } from 'lucide-react';
 
 // ── Owner PIN (change this to your preferred PIN) ──────────────────────────
@@ -172,7 +172,7 @@ export default function OwnerPanel() {
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg">
-              <GraduationCap className="h-5 w-5 text-white" />
+              <Zap className="h-5 w-5 text-white fill-current" />
             </div>
             <div>
               <h1 className="text-xl font-black text-slate-800">CampusOS Owner Panel</h1>

@@ -10,7 +10,7 @@ import {
   Layers, 
   Settings, 
   X,
-  GraduationCap,
+  Zap,
   LogOut,
   ChevronRight,
   UserCheck
@@ -88,7 +88,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
         <div className="flex items-center justify-between h-16 px-5 border-b border-slate-200 flex-shrink-0">
           <Link to={`/${user.role}/dashboard`} className="flex items-center gap-2.5 group" onClick={() => setSidebarOpen(false)}>
             <div className={`relative w-9 h-9 rounded-xl flex items-center justify-center bg-gradient-to-br ${gradient} shadow-lg`}>
-              <GraduationCap className="h-5 w-5 text-white" />
+              <Zap className="h-5 w-5 text-white fill-current" />
               <div className={`absolute inset-0 rounded-xl bg-gradient-to-br ${gradient} opacity-0 group-hover:opacity-100 blur-md transition-opacity`} />
             </div>
             <span className="text-lg font-black text-slate-800 tracking-tight">Campus<span className="gradient-text">OS</span></span>
